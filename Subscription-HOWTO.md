@@ -331,6 +331,7 @@ The same api calls will be applied if client want for delete/modify an exception
 | replace_supplier | `true` when customer want to replace supplier for this particular event | bool | True | False |
 | supplier_id | A current supplier id | int | True | None |
 | scheduled_event | An [event](https://github.com/getmiso/miso-subscriptions/wiki/Subscription-TYPE-__-Event), obtained from subscription `list` api | int | True | None |
+| auto_fulfill | If this is true, no issue will be created and the exception is auto fulfilled | bool | True | False |
 ## Request Examples
 ### 1. `Delete` an upcoming event 
 To delete an event, invoke a request with the following package
@@ -385,7 +386,17 @@ To modify an event, invoke a request with the following package
 }
 ```
 ## Response Example
-A successful request will receive status code of `200` with a null response. User then can visit the issue page to approve the request.
+A successful request will receive status code of `200` with a following response
+```
+{
+    "exception": {
+        "schedule_exception_id": 123,
+        "issue_id": 123,
+        "issue_revision_id": 123
+    }
+}
+```
+User then can visit the issue page to approve the request.
 
 # List a subscription
 To list all upcoming events for a subscription, client invokes the this lambda function `subscriptions-{version}-list`. Client will need `subscription_id` and `schedule_id` as required parameters. You can also find docs on how to use this api [here](https://apidoc.getmiso.com/viewer/?url=/subscription.yaml#/default/get_list). **If an exceptional event has not been fulfilled yet, it won't be shown in this api call**.
