@@ -340,6 +340,7 @@ To delete an event, invoke a request with the following package
    "exception_type": "del",
    "replace_supplier": false,
    "subscription_id": 406795,
+   "schedule_id":397144,
    "scheduled_event": {
       "schedule_id":397144,
       "subscription_id":406795,
@@ -392,6 +393,7 @@ To add an event, invoke a request with the following package
    "exception_type": "add",
    "replace_supplier": false,
    "subscription_id": 406795,
+   "schedule_id":397144,
    "overridden_event": {
       "schedule_id":397144,
       "subscription_id":406795,
