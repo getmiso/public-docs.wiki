@@ -406,6 +406,8 @@ To add an event, invoke a request with the following package
       "exception":false
    }
 }
+
+```
 By default, exception type of `add` will be auto-fulfilled.
 ## Response Example
 A successful request will receive status code of `200` with a following response
