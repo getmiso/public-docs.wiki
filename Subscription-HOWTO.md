@@ -385,6 +385,26 @@ To modify an event, invoke a request with the following package
    }
 }
 ```
+### 1. `Add` an upcoming event 
+To add an event, invoke a request with the following package
+```
+{
+   "exception_type": "add",
+   "replace_supplier": false,
+   "subscription_id": 406795,
+   "overridden_event": {
+      "schedule_id":397144,
+      "subscription_id":406795,
+      "schedule_type":"WeeklySchedule",
+      "date":"2020-10-08T00:00:00.000Z",
+      "supplier_id":null,
+      "begin":9,
+      "end":13,
+      "duration":4,
+      "exception":false
+   }
+}
+By default, exception type of `add` will be auto-fulfilled.
 ## Response Example
 A successful request will receive status code of `200` with a following response
 ```
